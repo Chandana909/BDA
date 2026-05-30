@@ -1,0 +1,1203 @@
+# HDFS Commands with Explanation and Expected Output
+
+These commands are used in Apache Hadoop HDFS (Hadoop Distributed File System).
+
+---
+
+# 1. Start Hadoop Services
+
+```bash
+start-all.sh
+```
+
+### Purpose
+
+Starts HDFS and YARN services together.
+
+### Expected Output
+
+```text
+Starting namenodes...
+Starting datanodes...
+Starting secondary namenodes...
+Starting resourcemanager...
+Starting nodemanagers...
+```
+
+---
+
+# 2. Check Running Hadoop Processes
+
+```bash
+jps
+```
+
+### Purpose
+
+Shows running Java processes.
+
+### Expected Output
+
+```text
+NameNode
+DataNode
+SecondaryNameNode
+ResourceManager
+NodeManager
+Jps
+```
+
+---
+
+# 3. Start YARN Separately
+
+```bash
+start-yarn.sh
+```
+
+### Purpose
+
+Starts ResourceManager and NodeManager.
+
+### Expected Output
+
+```text
+Starting resourcemanager
+Starting nodemanagers
+```
+
+---
+
+# 4. Create HDFS Directory
+
+```bash
+hadoop fs -mkdir /hdfs-163-shrav
+```
+
+### Purpose
+
+Creates a directory in HDFS.
+
+### Expected Output
+
+```text
+(No output if successful)
+```
+
+---
+
+# 5. List Root Directory
+
+```bash
+hadoop fs -ls /
+```
+
+### Purpose
+
+Lists files/directories in HDFS root.
+
+### Expected Output
+
+```text
+drwxr-xr-x   - hduser supergroup          0 2026-05-28 10:00 /hdfs-163-shrav
+```
+
+---
+
+# 6. Create Nested Directory
+
+```bash
+hadoop fs -mkdir -p /hdfs-163-shrav/input
+```
+
+### Purpose
+
+Creates parent directories automatically.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 7. Upload Local File to HDFS
+
+```bash
+hadoop fs -put hello.txt /hdfs-163-shrav
+```
+
+### Purpose
+
+Uploads local file into HDFS.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 8. Copy Local File with New Name
+
+```bash
+hadoop fs -copyFromLocal hello.txt /hdfs-163-shrav/hdfs-hello.txt
+```
+
+### Purpose
+
+Copies local file into HDFS with renamed filename.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 9. Set Replication Factor
+
+```bash
+hadoop fs -setrep -w 3 /hdfs-163-shrav/hdfs-hello.txt
+```
+
+### Purpose
+
+Sets replication count to 3.
+
+### Expected Output
+
+```text
+Replication 3 set: /hdfs-163-shrav/hdfs-hello.txt
+```
+
+---
+
+# 10. List Files in Folder
+
+```bash
+hadoop fs -ls /hdfs-163-shrav
+```
+
+### Purpose
+
+Displays files inside folder.
+
+### Expected Output
+
+```text
+-rw-r--r--   3 hduser supergroup  120 2026-05-28 /hdfs-hello.txt
+```
+
+---
+
+# 11. Display File Content
+
+```bash
+hadoop fs -cat /hdfs-163-shrav/hdfs-hello.txt
+```
+
+### Purpose
+
+Shows full file contents.
+
+### Expected Output
+
+```text
+Hello Hadoop
+Welcome to HDFS
+```
+
+---
+
+# 12. Show Beginning of File
+
+```bash
+hadoop fs -head /hdfs-163-shrav/hdfs-hello.txt
+```
+
+### Purpose
+
+Displays first KBs of file.
+
+### Expected Output
+
+```text
+Hello Hadoop
+```
+
+---
+
+# 13. Show End of File
+
+```bash
+hadoop fs -tail /hdfs-163-shrav/hdfs-hello.txt
+```
+
+### Purpose
+
+Displays last KBs of file.
+
+### Expected Output
+
+```text
+Welcome to HDFS
+```
+
+---
+
+# 14. Download File from HDFS
+
+```bash
+hadoop fs -get /hdfs-163-shrav/hdfs-hello.txt
+```
+
+### Purpose
+
+Downloads file to local system.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 15. Copy File to Local
+
+```bash
+hadoop fs -copyToLocal /hdfs-163-shrav/hdfs-hello.txt
+```
+
+### Purpose
+
+Copies HDFS file locally.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 16. Copy File Inside HDFS
+
+```bash
+hadoop fs -cp /hdfs-163-shrav/hdfs-hello.txt /hdfs-163-shrav/hdfs-hello-copy.txt
+```
+
+### Purpose
+
+Duplicates file within HDFS.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 17. Move File
+
+```bash
+hadoop fs -mv /hdfs-163-shrav/hdfs-hello.txt /hdfs-163-shrav/input
+```
+
+### Purpose
+
+Moves file to another directory.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 18. Check Disk Usage
+
+```bash
+hadoop fs -du /hdfs-163-shrav
+```
+
+### Purpose
+
+Shows file sizes.
+
+### Expected Output
+
+```text
+120  360  /hdfs-163-shrav/hdfs-hello.txt
+```
+
+---
+
+# 19. Check Free Space
+
+```bash
+hadoop fs -df -h
+```
+
+### Purpose
+
+Displays HDFS storage usage.
+
+### Expected Output
+
+```text
+Filesystem Size Used Available Use%
+hdfs://localhost 50G 10G 40G 20%
+```
+
+---
+
+# 20. Count Files and Directories
+
+```bash
+hadoop fs -count /hdfs-163-shrav
+```
+
+### Purpose
+
+Counts directories/files.
+
+### Expected Output
+
+```text
+2 3 360 /hdfs-163-shrav
+```
+
+---
+
+# 21. File Information
+
+```bash
+hadoop fs -stat /hdfs-163-shrav/hdfs-hello.txt
+```
+
+### Purpose
+
+Shows metadata.
+
+### Expected Output
+
+```text
+2026-05-28 10:15:20
+```
+
+---
+
+# 22. Change Permissions
+
+```bash
+hadoop fs -chmod 755 /hdfs-163-shrav/hdfs-hello.txt
+```
+
+### Purpose
+
+Changes access permissions.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 23. Delete File
+
+```bash
+hadoop fs -rm /hdfs-163-shrav/hdfs-hello-copy.txt
+```
+
+### Purpose
+
+Deletes file.
+
+### Expected Output
+
+```text
+Deleted /hdfs-163-shrav/hdfs-hello-copy.txt
+```
+
+---
+
+# 24. Delete Directory Recursively
+
+```bash
+hadoop fs -rm -r /hdfs-163-shrav/input
+```
+
+### Purpose
+
+Deletes folder and all contents.
+
+### Expected Output
+
+```text
+Deleted /hdfs-163-shrav/input
+```
+
+---
+
+# 25. Remove Empty Directory
+
+```bash
+hadoop fs -rmdir /hdfs-163-shrav
+```
+
+### Purpose
+
+Deletes empty folder.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 26. Create Empty File
+
+```bash
+hadoop fs -touchz /hdfs-163-shrav/empty.txt
+```
+
+### Purpose
+
+Creates zero-byte file.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 27. Append Content to File
+
+```bash
+hadoop fs -appendToFile hello.txt /hdfs-163-shrav/hdfs-hello.txt
+```
+
+### Purpose
+
+Adds local file content to HDFS file.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 28. Merge Files into One Local File
+
+```bash
+hadoop fs -getmerge /hdfs-163-shrav/input output.txt
+```
+
+### Purpose
+
+Combines multiple HDFS files into single local file.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 29. Find Files
+
+```bash
+hadoop fs -find /hdfs-163-shrav -name "*.txt"
+```
+
+### Purpose
+
+Searches matching files.
+
+### Expected Output
+
+```text
+/hdfs-163-shrav/hdfs-hello.txt
+/hdfs-163-shrav/empty.txt
+```
+
+---
+
+# 30. Empty HDFS Trash
+
+```bash
+hadoop fs -expunge
+```
+
+### Purpose
+
+Permanently clears trash.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# Additional Useful Commands (Extra)
+
+## 31. Check File Checksum
+
+```bash
+hadoop fs -checksum /hdfs-163-shrav/hdfs-hello.txt
+```
+
+### Expected Output
+
+```text
+MD5-of-0MD5-of-512CRC32C
+```
+
+---
+
+## 32. View File Size
+
+```bash
+hadoop fs -dus /hdfs-163-shrav
+```
+
+### Expected Output
+
+```text
+360 /hdfs-163-shrav
+```
+
+---
+
+## 33. Test if File Exists
+
+```bash
+hadoop fs -test -e /hdfs-163-shrav/hdfs-hello.txt
+echo $?
+```
+
+### Expected Output
+
+```text
+0
+```
+
+(0 means exists)
+
+---
+
+# Quick Summary Table
+
+| Command        | Purpose            |
+| -------------- | ------------------ |
+| `mkdir`        | create folder      |
+| `put`          | upload file        |
+| `ls`           | list files         |
+| `cat`          | display content    |
+| `cp`           | copy               |
+| `mv`           | move               |
+| `rm`           | delete             |
+| `du`           | disk usage         |
+| `df`           | free space         |
+| `touchz`       | empty file         |
+| `appendToFile` | append data        |
+| `find`         | search files       |
+| `setrep`       | replication factor |
+| `chmod`        | permissions        |
+| `stat`         | metadata           |
+
+
+# 30 Basic Linux Commands with Explanation and Expected Output
+
+These commands are commonly used in Linux systems and are useful for shell scripting, Hadoop, Spark, Kafka, and general terminal operations.
+
+---
+
+# 1. pwd
+
+```bash
+pwd
+```
+
+### Purpose
+
+Displays current working directory.
+
+### Expected Output
+
+```text
+/home/hduser
+```
+
+---
+
+# 2. ls
+
+```bash
+ls
+```
+
+### Purpose
+
+Lists files and folders.
+
+### Expected Output
+
+```text
+Documents  Downloads  hello.txt
+```
+
+---
+
+# 3. ls -l
+
+```bash
+ls -l
+```
+
+### Purpose
+
+Shows detailed file information.
+
+### Expected Output
+
+```text
+-rw-r--r-- 1 hduser hduser 120 May 28 hello.txt
+```
+
+---
+
+# 4. ls -a
+
+```bash
+ls -a
+```
+
+### Purpose
+
+Shows hidden files too.
+
+### Expected Output
+
+```text
+.  ..  .bashrc  hello.txt
+```
+
+---
+
+# 5. cd
+
+```bash
+cd Documents
+```
+
+### Purpose
+
+Changes directory.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 6. mkdir
+
+```bash
+mkdir test
+```
+
+### Purpose
+
+Creates new directory.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 7. mkdir -p
+
+```bash
+mkdir -p demo/input/data
+```
+
+### Purpose
+
+Creates nested directories.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 8. rmdir
+
+```bash
+rmdir test
+```
+
+### Purpose
+
+Removes empty directory.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 9. touch
+
+```bash
+touch hello.txt
+```
+
+### Purpose
+
+Creates empty file.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 10. cat
+
+```bash
+cat hello.txt
+```
+
+### Purpose
+
+Displays file content.
+
+### Expected Output
+
+```text
+Hello Linux
+```
+
+---
+
+# 11. nano
+
+```bash
+nano hello.txt
+```
+
+### Purpose
+
+Opens nano text editor.
+
+### Expected Output
+
+```text
+(Nano editor opens)
+```
+
+---
+
+# 12. cp
+
+```bash
+cp hello.txt copy.txt
+```
+
+### Purpose
+
+Copies file.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 13. mv
+
+```bash
+mv copy.txt newfile.txt
+```
+
+### Purpose
+
+Moves or renames file.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 14. rm
+
+```bash
+rm newfile.txt
+```
+
+### Purpose
+
+Deletes file.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 15. rm -r
+
+```bash
+rm -r demo
+```
+
+### Purpose
+
+Deletes directory recursively.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 16. clear
+
+```bash
+clear
+```
+
+### Purpose
+
+Clears terminal screen.
+
+### Expected Output
+
+```text
+(Terminal cleared)
+```
+
+---
+
+# 17. echo
+
+```bash
+echo "Hello World"
+```
+
+### Purpose
+
+Prints text.
+
+### Expected Output
+
+```text
+Hello World
+```
+
+---
+
+# 18. whoami
+
+```bash
+whoami
+```
+
+### Purpose
+
+Displays current username.
+
+### Expected Output
+
+```text
+hduser
+```
+
+---
+
+# 19. date
+
+```bash
+date
+```
+
+### Purpose
+
+Displays current date and time.
+
+### Expected Output
+
+```text
+Thu May 28 10:30:20 IST 2026
+```
+
+---
+
+# 20. cal
+
+```bash
+cal
+```
+
+### Purpose
+
+Displays calendar.
+
+### Expected Output
+
+```text
+     May 2026
+Su Mo Tu We Th Fr Sa
+```
+
+---
+
+# 21. man
+
+```bash
+man ls
+```
+
+### Purpose
+
+Opens manual/help page.
+
+### Expected Output
+
+```text
+LS(1) User Commands
+```
+
+---
+
+# 22. history
+
+```bash
+history
+```
+
+### Purpose
+
+Shows previously executed commands.
+
+### Expected Output
+
+```text
+1 pwd
+2 ls
+3 mkdir test
+```
+
+---
+
+# 23. uname
+
+```bash
+uname -a
+```
+
+### Purpose
+
+Displays system information.
+
+### Expected Output
+
+```text
+Linux ubuntu 5.15.0 x86_64 GNU/Linux
+```
+
+---
+
+# 24. df -h
+
+```bash
+df -h
+```
+
+### Purpose
+
+Shows disk space usage.
+
+### Expected Output
+
+```text
+Filesystem Size Used Avail Use%
+/dev/sda1 50G 20G 30G 40%
+```
+
+---
+
+# 25. du -sh
+
+```bash
+du -sh Documents
+```
+
+### Purpose
+
+Shows folder size.
+
+### Expected Output
+
+```text
+2.5G Documents
+```
+
+---
+
+# 26. ps
+
+```bash
+ps
+```
+
+### Purpose
+
+Shows running processes.
+
+### Expected Output
+
+```text
+PID TTY TIME CMD
+1234 pts/0 bash
+```
+
+---
+
+# 27. top
+
+```bash
+top
+```
+
+### Purpose
+
+Displays live system processes.
+
+### Expected Output
+
+```text
+(top interactive screen)
+```
+
+---
+
+# 28. kill
+
+```bash
+kill 1234
+```
+
+### Purpose
+
+Terminates process using PID.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 29. chmod
+
+```bash
+chmod 755 hello.txt
+```
+
+### Purpose
+
+Changes file permissions.
+
+### Expected Output
+
+```text
+(No output)
+```
+
+---
+
+# 30. ping
+
+```bash
+ping google.com
+```
+
+### Purpose
+
+Checks internet/network connectivity.
+
+### Expected Output
+
+```text
+64 bytes from google.com: icmp_seq=1 ttl=115 time=20 ms
+```
+
+---
+
+# Quick Summary Table
+
+| Command   | Purpose           |
+| --------- | ----------------- |
+| `pwd`     | current directory |
+| `ls`      | list files        |
+| `cd`      | change folder     |
+| `mkdir`   | create directory  |
+| `touch`   | create file       |
+| `cat`     | view file         |
+| `cp`      | copy              |
+| `mv`      | move/rename       |
+| `rm`      | delete            |
+| `echo`    | print text        |
+| `whoami`  | username          |
+| `date`    | current date      |
+| `history` | previous commands |
+| `uname`   | system info       |
+| `df`      | disk space        |
+| `du`      | folder size       |
+| `ps`      | processes         |
+| `top`     | live processes    |
+| `chmod`   | permissions       |
+| `ping`    | network test      |
+
